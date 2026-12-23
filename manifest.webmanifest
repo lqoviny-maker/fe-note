@@ -1,0 +1,1 @@
+{"id": "./", "name": "基本情報ノート", "short_name": "基本情報ノート", "lang": "ja", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff", "icons": [{"src": "icon.png?v=2", "sizes": "512x512", "type": "image/png"}]}
