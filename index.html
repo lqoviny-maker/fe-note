@@ -2,12 +2,15 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="基本情報ノート"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e141b" media="(prefers-color-scheme:dark)">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png?v=2"><link rel="icon" href="icon.png?v=2">
-<style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png?v=3"><link rel="icon" href="icon.png?v=3">
 <title>基本情報ノート</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e141b);--side:light-dark(#f3f7fb,#17202a);--line:light-dark(#d9e1e9,#2c3946);--ink:light-dark(#14191f,#eef3f8);--sub:light-dark(#56626f,#a5b2bf);--navy:light-dark(#174a75,#a9d5f8);--acc:light-dark(#1f6db3,#7fc0f3);--on:light-dark(#fff,#0b1520);--tint:light-dark(#e1f0fa,#18324a);--ok:light-dark(#0b7a55,#5ad1a5);--okb:light-dark(#e2f5ed,#12352a);--ng:light-dark(#c0341d,#ff927c);--ngb:light-dark(#fdebe7,#401d16);--m0:light-dark(#e3e9ef,#2a3541);--m1:light-dark(#e8573c,#f07a62);--m2:light-dark(#bfdff5,#27506f);--m3:light-dark(#74b3e3,#4b8fc4);--m4:light-dark(#1f6db3,#a4d6fa)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* 色：古い端末でも表示できるように light-dark() は使わない。暗い色は下の2か所を同じにする */
+:root{color-scheme:light dark;--bg:#fff;--side:#f3f7fb;--line:#d9e1e9;--ink:#14191f;--sub:#56626f;--navy:#174a75;--acc:#1f6db3;--on:#fff;--tint:#e1f0fa;--ok:#0b7a55;--okb:#e2f5ed;--ng:#c0341d;--ngb:#fdebe7;--m0:#e3e9ef;--m1:#e8573c;--m2:#bfdff5;--m3:#74b3e3;--m4:#1f6db3}
+:root[data-theme=light]{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e141b;--side:#17202a;--line:#2c3946;--ink:#eef3f8;--sub:#a5b2bf;--navy:#a9d5f8;--acc:#7fc0f3;--on:#0b1520;--tint:#18324a;--ok:#5ad1a5;--okb:#12352a;--ng:#ff927c;--ngb:#401d16;--m0:#2a3541;--m1:#f07a62;--m2:#27506f;--m3:#4b8fc4;--m4:#a4d6fa}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e141b;--side:#17202a;--line:#2c3946;--ink:#eef3f8;--sub:#a5b2bf;--navy:#a9d5f8;--acc:#7fc0f3;--on:#0b1520;--tint:#18324a;--ok:#5ad1a5;--okb:#12352a;--ng:#ff927c;--ngb:#401d16;--m0:#2a3541;--m1:#f07a62;--m2:#27506f;--m3:#4b8fc4;--m4:#a4d6fa}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{background:var(--bg);color:var(--ink);font:500 16px/1.7 Figtree,"Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
@@ -17,9 +20,9 @@ p{margin:0 0 12px}.sub,.src{color:var(--sub);font-size:14px;line-height:1.6}
 h1{font-size:32px;line-height:1.2;font-weight:900;margin:0 0 6px;text-wrap:balance}
 h2{font-size:18px;line-height:1.4;font-weight:900;margin:36px 0 12px}
 h3{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 8px}
-claude-header,.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-claude-header{display:flex;align-items:center;gap:8px;min-height:60px;border-bottom:1px solid var(--line);--claude-color:var(--ink);--claude-background:var(--side)}
-claude-header b{font-weight:900;font-size:17px;margin-right:auto}
+header,.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;gap:8px;min-height:60px;border-bottom:1px solid var(--line)}
+header b{font-weight:900;font-size:17px;margin-right:auto}
 .ico{width:44px;display:grid;place-items:center;border-radius:8px}.ico:hover{background:var(--side)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:1080px;padding-block:28px calc(104px + env(safe-area-inset-bottom,0px));margin:auto}
@@ -92,7 +95,7 @@ pre{overflow-x:auto;background:var(--side);border:1px solid var(--line);border-r
 @media(min-width:960px){
 nav{inset:60px auto 0 0;width:200px;border:0;border-right:1px solid var(--line);padding:20px 12px;top:calc(61px + env(safe-area-inset-top,0px))}nav div{display:grid;gap:4px}
 nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:15px;border-radius:8px}nav button:hover{background:var(--side)}nav [aria-current=page]{background:var(--tint)}
-claude-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;padding-inline:24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3;padding-inline:24px}
 body:not(.s) .wrap{margin-left:200px;padding:40px 48px 64px;max-width:1128px}
 .split{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:start}.split>:first-child{position:sticky;top:100px}.split>:last-child>h2:first-child{margin-top:0}
 .toc.c2{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
@@ -159,7 +162,7 @@ body.s .wrap:has(.see){padding-bottom:calc(16px + env(safe-area-inset-bottom,0px
 .kbg ul,.kbg ol{margin:0 0 14px;padding-left:1.6em}.kbg li{margin:6px 0}.kbd{margin:0}.kbd dt{font-weight:700;margin-top:12px}.kbd dd{margin:2px 0 0}.kbl+.kbl{margin-top:44px}
 /* 画面の作り直し：枠つきの行、浮いた下メニュー、進み具合の輪 */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:4}
-claude-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}claude-header b{font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}header b{font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px}
 h1{font-size:28px;color:var(--navy)}h2{font-size:19px;color:var(--navy)}.kbt,.one h1{color:var(--ink)}
 .go,.alt,.cont,.form,.plan,.lec,.lab,.card,.op,.msg,.pk button,input,select,textarea{border-radius:14px}
 .go{min-height:58px;font-weight:900}.alt{min-height:52px}
@@ -189,8 +192,39 @@ nav button{border-radius:30px;padding:8px 0 7px}nav [aria-current=page]{backgrou
 .netoff{font-size:13px;font-weight:700;background:var(--side);color:var(--sub);border-radius:12px;padding:3px 10px}
 #upd{position:fixed;inset:auto 12px calc(98px + env(safe-area-inset-bottom,0px));width:fit-content;margin:auto;z-index:15;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 18px;font-weight:700}
 .secp .tabs{top:calc(60px + env(safe-area-inset-top,0px))}
-</style>
-<claude-header><b>基本情報ノート</b><span id="net" class="netoff" hidden>オフライン</span><button class="ico" data-a="tab" data-v="conf" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></claude-header>
+/* 端末の同期 */
+.syc{font:800 24px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;background:var(--side);border:1px solid var(--line);border-radius:14px;padding:16px 8px;margin:12px 0;overflow-wrap:anywhere;user-select:all}
+.syn{margin:0 0 4px}.syg{display:grid;gap:20px;margin:18px 0 14px}#syi{text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace}#syi::placeholder{text-transform:none}
+.fsl{cursor:pointer;text-align:center;color:inherit;font-size:16px;display:grid;place-items:center}.fsl input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0}.fsl:focus-within{outline:3px solid var(--acc)}
+nav .x,.sd,.kh,header img{display:none}
+/* パソコンの画面 */
+@media(min-width:960px){
+header img{display:block;width:32px;height:32px;border-radius:8px}
+nav,.sd{width:224px}nav{overflow-y:auto}
+nav button.x{display:flex}nav .x0{margin-top:14px;position:relative}nav .x0::before{content:"";position:absolute;inset:-9px 6px auto;border-top:1px solid var(--line)}nav p.x{display:block;margin:12px 14px;font-size:13px;color:var(--sub)}
+nav div:has(.x[aria-current]) button:not(.x)[aria-current]{background:none;color:var(--sub)}nav div:has(.x[aria-current]) button:not(.x)[aria-current] svg{color:inherit}
+body:not(.s) .wrap{margin-left:max(224px,calc(224px + (100vw - 1464px)/2));margin-right:auto;max-width:1240px;padding:36px 48px 72px}
+.nar{max-width:920px}
+/* ホーム：左に今日すること、右に道のり */
+.hm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;max-width:none;align-items:start}.hm .sech{text-align:left;font-size:20px}.hm>div+div{background:var(--side);border-radius:18px;padding:26px 28px}.hm>div+div>.sech{border:0;margin:0 0 20px;padding:0}.hm .sech.b{border-top:0;padding-top:8px}
+/* 問題の一覧、復習、用語 */
+.gp .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.gp .body>:not(.sr){grid-column:1/-1}.gp .body .sr{margin:0}
+.menu.c{grid-template-columns:1fr 1fr;column-gap:24px}
+.syg{grid-template-columns:1fr 1fr;gap:32px}
+/* 問題を解く：左に問題、右に選択肢と解説 */
+.focus{max-width:760px}.focus.qs{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:48px;align-items:start}.qs>*{grid-column:1/-1}.qs>.qa{grid-column:1;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding:2px 6px 8px 2px}.qs>.qb{grid-column:2;padding-top:4px}
+.qb{counter-reset:o}.qb .op{counter-increment:o;position:relative;padding-left:50px}.qb .op::before{content:counter(o);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:7px;background:var(--side);color:var(--sub);display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1}.qb .ex{scroll-margin-top:84px}
+body.s .wrap{max-width:1336px}body.s .kh{display:block}.kh{font-size:13px;color:var(--sub);text-align:center;margin:18px 0 0}
+/* 教科書：左に節の一覧を残す */
+.sd{display:block;position:fixed;inset:calc(61px + env(safe-area-inset-top,0px)) auto 0 0;width:288px;overflow-y:auto;border-right:1px solid var(--line);padding:14px 14px 32px}.sd h2{margin:6px 10px 10px;font-size:17px}.sd .link{padding:0 10px}.sd>button:not(.link){display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:12px;font-size:15px;line-height:1.4}.sd>button:not(.link):hover{background:var(--side)}.sd [aria-current]{background:var(--tint)!important;color:var(--navy);font-weight:700}.sd b{color:var(--acc);font-variant-numeric:tabular-nums}.sd .pd{gap:3px}.sd .pd i{width:7px;height:7px;border-width:1.5px}
+body.bk .wrap{margin-left:max(288px,calc(288px + (100vw - 1288px)/2));margin-right:auto;max-width:900px}
+/* 用語の説明：右側に開く */
+#ov.dr{inset:calc(61px + env(safe-area-inset-top,0px)) 0 0 auto;width:min(480px,42vw);border-left:1px solid var(--line);box-shadow:-10px 0 28px #0c2a441f}#ov.dr .ovi{padding-inline:28px}#ov.dr .one h1{font-size:32px}
+body.dr:not(.s) .wrap{margin-left:224px;margin-right:min(480px,42vw)}body.dr.bk .wrap{margin-left:288px;margin-right:min(480px,42vw)}
+}
+@media(min-width:960px) and (max-width:1180px){.hm{grid-template-columns:minmax(0,1fr);gap:28px;max-width:760px}body:not(.s) .wrap{padding-inline:32px}.focus.qs{column-gap:28px}}
+</style></head><body>
+<header><img src="icon.png?v=3" alt=""><b>基本情報ノート</b><span id="net" class="netoff" hidden>オフライン</span><button class="ico" data-a="tab" data-v="conf" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
 <main class="wrap" id="app"></main>
 <div id="ov" role="dialog" aria-modal="true" aria-label="くわしく見る" tabindex="-1" hidden></div>
 <nav id="nav" aria-label="メニュー"><div></div></nav>
@@ -836,9 +870,9 @@ const LEC=(()=>{
 const W=640,H=400,INK='#f3f6ff',SUB='#aab0c0',TEAL='#5ad1b5',YEL='#cfdcff',RED='#ff8d79',BLUE='#4a68f5',PAN='#262a36',LINE='#5a6175',DK='#0e1016';
 let c;
 const F='Figtree,"Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif';
-const cl=x=>Math.max(0,Math.min(1,x)),e=(p,a,b)=>{const x=cl((p-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const cl=x=>Math.max(0,Math.min(1,x)),e=(p,a,b)=>{if(a==b)return p>=b?1:0;const x=cl((p-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
 const T=(s,x,y,z=26,f=INK,al='center',w=700)=>{c.font=`${w} ${z}px ${F}`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=f;c.fillText(s,x,y)};
-const R=(x,y,w,h,f,st,r=8)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(f){c.fillStyle=f;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=3;c.stroke()}};
+const R=(x,y,w,h,f,st,r=8)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else{const k=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));c.moveTo(x+k,y);c.arcTo(x+w,y,x+w,y+h,k);c.arcTo(x+w,y+h,x,y+h,k);c.arcTo(x,y+h,x,y,k);c.arcTo(x,y,x+w,y,k);c.closePath()}if(f){c.fillStyle=f;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=3;c.stroke()}};
 const C=(x,y,r,f,st)=>{c.beginPath();c.arc(x,y,Math.max(0,r),0,7);if(f){c.fillStyle=f;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=3;c.stroke()}};
 const L=(x,y,a,b,s=LINE,w=4)=>{c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=s;c.lineWidth=w;c.stroke()};
 const A=(x,y,a,b,s=LINE,w=4,k=1)=>{if(k<=0)return;a=mix(x,a,k);b=mix(y,b,k);L(x,y,a,b,s,w);const g=Math.atan2(b-y,a-x);c.beginPath();c.moveTo(a+Math.cos(g)*4,b+Math.sin(g)*4);for(const d of [2.6,-2.6])c.lineTo(a+14*Math.cos(g+d),b+14*Math.sin(g+d));c.fillStyle=s;c.fill()};
@@ -1582,7 +1616,7 @@ tbl(t,a,n){const rows=a.map(s=>s.replace(/^\*/,'').split(';')),hl=a.map(s=>s[0]=
 calc(t,a,n){const k=a.length,g=Math.min(84,280/k);return p=>{H(t);a.forEach((s,i)=>al(e(p,i*.7/k,i*.7/k+.12),()=>{const y=84+g/2+i*g,z=i==k-1;if(z)R(50,y-g/2+6,540,g-12,YEL,null,10);F(s,W/2,y+1,520,34,z?DK:INK)}));nt(n,p)}},
 hub(t,a,n){const [m,...r]=a,k=r.length,P=k<3?[[150,300],[490,300]]:k==3?[[125,115],[515,115],[320,330]]:[[120,115],[520,115],[120,325],[520,325]],M=k<3?[320,130]:k==3?[320,220]:[320,220];return p=>{H(t);r.forEach((s,i)=>al(e(p,.15+i*.15,.27+i*.15),()=>{L(...M,...P[i],LINE,5);X(s,P[i][0]-105,P[i][1]-34,210,68,PAN,26,LINE)}));X(m,M[0]-110,M[1]-38,220,76,YEL,28)}},
 cyc(t,a,n){const [m,...r]=a,P=[[320,108],[508,220],[320,332],[132,220]];return p=>{H(t);al(e(p,0,.1),()=>F(m,320,220,130,28,YEL));r.forEach((s,i)=>{const [x,y]=P[i],q=P[(i+1)%4];al(e(p,.08+i*.15,.18+i*.15),()=>X(s,x-104,y-31,208,62,CO[i],25));const dx=q[0]-x,dy=q[1]-y;A(x+(dx>0==dy>0?dx*.57:dx*.06),y+(dx>0==dy>0?dy*.28:dy*.33),x+(dx>0==dy>0?dx*.92:dx*.4),y+(dx>0==dy>0?dy*.66:dy*.7),SUB,4,e(p,.16+i*.15,.26+i*.15))})}},
-bar(t,a,n){const r=a.map(s=>s.split(';')),mx=Math.max(...r.map(x=>+x[1])),k=r.length,h=Math.min(64,(n?250:280)/k-10);return p=>{H(t);r.forEach(([l,v,d],i)=>{const y=84+i*(h+10),w=Math.max(4,300*v/mx)*e(p,i*.1,i*.1+.35);F(l,185,y+h/2+1,165,24,INK,'right');R(200,y,w,h,CO[i%3],null,5);al(e(p,i*.1+.25,i*.1+.4),()=>F(d||'',210+w,y+h/2+1,622-210-w,24,INK,'left'))});nt(n,p)}},
+bar(t,a,n){const r=a.map(s=>s.split(';')),mx=Math.max(...r.map(x=>+x[1]||0))||1,k=r.length,h=Math.min(64,(n?250:280)/k-10);return p=>{H(t);r.forEach(([l,v,d],i)=>{const y=84+i*(h+10),w=Math.max(4,300*v/mx)*e(p,i*.1,i*.1+.35);F(l,185,y+h/2+1,165,24,INK,'right');R(200,y,w,h,CO[i%3],null,5);al(e(p,i*.1+.25,i*.1+.4),()=>F(d||'',210+w,y+h/2+1,622-210-w,24,INK,'left'))});nt(n,p)}},
 stack(t,a,n){const k=a.length,h=Math.min(64,300/k);return p=>{H(t);a.forEach((s,i)=>al(e(p,(k-1-i)*.09,(k-1-i)*.09+.12),()=>X(s,70+(k<6?i*22:0),78+i*h,500-(k<6?i*44:0),h-6,CO[i%4],25)))}},
 tree(t,a,n){const [m,...r]=a,k=r.length,w=170;return p=>{H(t);r.forEach((s,i)=>{const x=W/2+(i-(k-1)/2)*200;al(e(p,.2+i*.15,.32+i*.15),()=>{L(W/2,160,x,235,LINE,5);X(s,x-w/2,232,w,72,i==1&&n?YEL:TEAL,27)})});X(m,W/2-140,86,280,86,BLUE,27);nt(n,p)}},
 time(t,a,n){const k=a.length;return p=>{H(t);L(50,210,590,210,LINE,6);a.forEach((s,i)=>{const [m,d]=s.split(';'),x=100+i*440/(k-1);al(e(p,i*.2,i*.2+.12),()=>{C(x,210,14,CO[i]);F(m,x,155,180,28,CO[i]);F(d,x,255,180,24,SUB)})});al(e(p,.6,.7),()=>{F('← RPO',210,305,160,26,TEAL);F('RTO →',430,305,160,26,RED)});nt(n,p)}},
@@ -1599,7 +1633,7 @@ chasm(p){const b=x=>Math.exp(-((x-330)**2)/22000)*210;for(let x=30;x<610;x+=4){c
 pareto(p){const v=[50,30,10,6,4],n=['配送','梱包','接客','値段','他'];let s=0,o;v.forEach((x,i)=>{const X0=70+i*104,h=x*2.6*e(p,i*.08,i*.08+.2);R(X0,320-h,90,h,i<2?YEL:BLUE,null,4);T(n[i],X0+45,344,23,SUB);s+=x;const q=[X0+45,320-s*2.4];if(o)al(e(p,.5+i*.05,.6+i*.05),()=>L(...o,...q,RED,5));al(e(p,.5+i*.05,.6+i*.05),()=>{C(...q,7,RED);if(i==1)T('80%',q[0],q[1]-24,26,RED)});o=q})},
 control(p){L(60,120,600,120,RED,3);L(60,215,600,215,LINE,3);L(60,310,600,310,RED,3);T('上限',600,102,22,RED,'right');T('下限',600,330,22,RED,'right');const v=[20,-30,15,40,-20,10,-125,5];let o;v.forEach((x,i)=>{const q=[95+i*67,215+x];if(o)al(e(p,i*.09,i*.09+.08),()=>L(...o,...q,SUB,4));al(e(p,i*.09,i*.09+.08),()=>C(...q,10,i==6?RED:TEAL));o=q});al(e(p,.75,.88),()=>F('線を越えた → 異常',W/2,370,500,27,YEL))}};
 for(const s of LEC2_RAW.trim().split(/^# /m).filter(Boolean)){const [h,...l]=s.trim().split('\n'),[k,title]=h.split('|'),sc=[];let nar='';
-  for(const x of l){if(x[0]=='>'){nar=x.slice(1);continue}const m=x.match(/^=(\w+) (.*)$/),a=m[2].split('|');
+  for(const x of l){if(x[0]=='>'){nar=x.slice(1);continue}const m=x.match(/^=(\w+) (.*)$/);if(!m||!/^(x|sum)$/.test(m[1])&&!G[m[1]]){if(x.trim())console.warn('講義の書式を確認：',k,x);continue}const a=m[2].split('|');
     if(m[1]=='x'){const i=m[2].indexOf(' '),f=D[m[2].slice(0,i)],t=m[2].slice(i+1);sc.push([nar,p=>{H(t);f(p)}]);continue}
     if(m[1]=='sum'){sc.push(['まとめです。'+a.map(q=>q.split(';').join('は、')).join('。')+'。用語のステージで、もう一度確かめてみましょう。',K.sumUp(a.map(q=>q.split(';')))]);continue}
     const t=a.shift(),n=a.at(-1)[0]=='!'?a.pop().slice(1):'';sc.push([nar,G[m[1]](t,a,n)])}
@@ -2010,17 +2044,17 @@ return{
  const reset=()=>{stop();a=[...base];ops=gen[m](a);cmp=0;draw();out(el,'t','比較 0回')};
  const step=()=>{if(!el.isConnected){stop();return}const r=ops.next();if(r.done){stop();draw();out(el,'t',`整列完了　比較 ${cmp}回`);return}if(r.value[0])cmp++;draw(r.value);out(el,'t',`${r.value[0]?'比べる':'入れ替える'}　比較 ${cmp}回`)};
  on(el,'click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(b.dataset.m){m=b.dataset.m;reset()}if(c=='step'){stop();step()}if(c=='auto'){if(tm)stop();else{b.textContent='止める';tm=setInterval(step,220)}}if(c=='new'){base=[...base].sort(()=>Math.random()-.5);reset()}if(c=='near'){base=[1,2,3,5,7,8,11,9,12,14];reset()}});reset()}},
-'algo.search':{t:'2分探索ゲーム',d:'1〜100の数を1つ決めました。真ん中を狙うと、7回以内で必ず当たります。',run(el){let t,n,lo,hi;
- el.innerHTML=`<form class="ask"><input type="number" min="1" max="100" inputmode="numeric" aria-label="予想する数"><button class="go">調べる</button></form><div class="rangeb"><i></i></div><p data-o="m"></p><div class="chips"><button type="button" data-c="new">新しい数にする</button></div>`;
+'algo.search':{t:'2分探索ゲーム',d:'1〜100の数を1つ決めました。真ん中を狙うと、7回以内で必ず当たります。',run(el){let t,n,lo,hi,done;
+ el.innerHTML=`<form class="ask" novalidate><input type="number" min="1" max="100" step="1" inputmode="numeric" aria-label="予想する数"><button class="go">調べる</button></form><div class="rangeb"><i></i></div><p data-o="m"></p><div class="chips"><button type="button" data-c="new">新しい数にする</button></div>`;
  const bar=()=>{const i=q(el,'.rangeb i');i.style.marginLeft=lo-1+'%';i.style.width=Math.max(1,hi-lo+1)+'%'};
- const st=()=>{t=1+Math.random()*100|0;n=0;lo=1;hi=100;bar();out(el,'m','範囲は 1〜100。どこから調べますか？')};
- on(el,'submit',e=>{e.preventDefault();e.stopPropagation();const x=q(el,'input'),v=+x.value;x.value='';if(!v||v<1||v>100)return;n++;if(v==t){lo=hi=t;out(el,'m',`${n}回で当たり！ 答えは ${t}`)}else{if(v<t)lo=Math.max(lo,v+1);else hi=Math.min(hi,v-1);out(el,'m',`${n}回目：${v} より${v<t?'大きい':'小さい'}。残りは ${lo}〜${hi} の${hi-lo+1}個（真ん中は ${lo+hi>>1}）`)}bar()});
+ const st=()=>{t=1+Math.random()*100|0;n=0;lo=1;hi=100;done=false;q(el,'input').disabled=q(el,'.go').disabled=false;q(el,'input').value='';bar();out(el,'m','範囲は 1〜100。どこから調べますか？')};
+ on(el,'submit',e=>{e.preventDefault();e.stopPropagation();if(done)return;const x=q(el,'input'),v=+x.value;x.value='';if(!Number.isInteger(v)||v<1||v>100){out(el,'m',`1〜100の整数を入れてください。残りは ${lo}〜${hi} です。`);return}n++;if(v==t){lo=hi=t;done=true;x.disabled=q(el,'.go').disabled=true;out(el,'m',`${n}回で当たり！ 答えは ${t}`)}else{if(v<t)lo=Math.max(lo,v+1);else hi=Math.min(hi,v-1);out(el,'m',`${n}回目：${v} より${v<t?'大きい':'小さい'}。残りは ${lo}〜${hi} の${hi-lo+1}個（真ん中は ${lo+hi>>1}）`)}bar()});
  on(el,'click',e=>{if(e.target.dataset.c)st()});st()}},
-'comp.cpu':{t:'小さなCPUを1歩ずつ',d:'「進む」を押すと、取出し、解読、実行が順に進みます。A、Bの値は変えられます。',run(el){const PR=['読む A','足す B','飛ぶ 104（0より小さければ）','書く C','止まる'];let pc,ir,acc,C,ph,msg;
+'comp.cpu':{t:'小さなCPUを1歩ずつ',d:'「進む」を押すと、取出し、解読、実行が順に進みます。A、Bの値は変えられます。',run(el){const PR=['読む A','足す B','飛ぶ 104（0より小さければ）','書く C','止まる'];let pc,cur,ir,acc,C,ph,msg;const num=k=>{const n=Math.trunc(val(el,k));return Number.isFinite(n)?n:0};
  el.innerHTML=`<div class="two"><label>A<input type="number" data-i="a" value="2"></label><label>B<input type="number" data-i="b" value="3"></label></div><div class="cpu"><div class="prog"></div><dl class="res"><dt>カウンタ</dt><dd data-o="pc"></dd><dt>命令レジスタ</dt><dd data-o="ir"></dd><dt>手元の値</dt><dd data-o="ac"></dd><dt>C</dt><dd class="hi" data-o="c"></dd></dl></div><p data-o="m"></p><div class="chips"><button data-c="go">進む</button><button data-c="re">最初から</button></div>`;
- const f=()=>{q(el,'.prog').innerHTML=PR.map((s,i)=>`<div class="${100+i==pc?'on':''}">${100+i}　${s}</div>`).join('');out(el,'pc',pc);out(el,'ir',ir);out(el,'ac',acc);out(el,'c',C);out(el,'m',msg)};
- const re=()=>{pc=100;ir='—';acc='—';C='—';ph=0;msg='100番地の命令から始めます。';f()};
- on(el,'click',e=>{const c=e.target.dataset.c;if(c=='re')re();if(c!='go'||ph==3)return;const k=PR.indexOf(ir);if(ph==0){ir=PR[pc-100];msg=`取出し：${pc}番地から「${ir}」を取り出し、カウンタを1つ進める`;pc++;ph=1}else if(ph==1){msg=['解読：Aを読む命令','解読：手元の値にBを足す命令','解読：手元の値が負なら104へ飛ぶ命令','解読：Cへ書く命令','解読：終わりの命令'][k];ph=2}else{ph=0;if(k==0){acc=val(el,'a');msg=`実行：Aの値 ${acc} を読んだ`}if(k==1){acc+=val(el,'b');msg=`実行：足して ${acc} になった`}if(k==2){if(acc<0){pc=104;msg='実行：負なので、カウンタを104に書き換えて飛ぶ（Cには書かない）'}else msg='実行：負ではないので、そのまま次へ'}if(k==3){C=acc;msg=`書込み：Cに ${C} を書いた`}if(k==4){ph=3;msg='停止しました。Aを −9 にして、もう一度試してみましょう。'}}f()});
+ const f=()=>{q(el,'.prog').innerHTML=PR.map((s,i)=>`<div class="${i==(ph==0?pc-100:cur)?'on':''}">${100+i}　${s}</div>`).join('');out(el,'pc',pc);out(el,'ir',ir);out(el,'ac',acc);out(el,'c',C);out(el,'m',msg)};
+ const re=()=>{pc=100;cur=-1;ir='—';acc='—';C='—';ph=0;msg='100番地の命令から始めます。';f()};
+ on(el,'click',e=>{const c=e.target.dataset.c;if(c=='re')re();if(c!='go'||ph==3)return;const k=cur;if(ph==0){cur=pc-100;ir=PR[cur];msg=`取出し：${pc}番地から「${ir}」を取り出し、カウンタを1つ進める`;pc++;ph=1}else if(ph==1){msg=['解読：Aを読む命令','解読：手元の値にBを足す命令','解読：手元の値が負なら104へ飛ぶ命令','解読：Cへ書く命令','解読：終わりの命令'][k];ph=2}else{ph=0;if(k==0){acc=num('a');msg=`実行：Aの値 ${acc} を読んだ`}if(k==1){acc+=num('b');msg=`実行：足して ${acc} になった`}if(k==2){if(acc<0){pc=104;msg='実行：負なので、カウンタを104に書き換えて飛ぶ（Cには書かない）'}else msg='実行：負ではないので、そのまま次へ'}if(k==3){C=acc;msg=`書込み：Cに ${C} を書いた`}if(k==4){ph=3;msg='停止しました。Aを −9 にして、もう一度試してみましょう。'}}f()});
  on(el,'input',re);re()}},
 'comp.mem':{t:'ヒット率を動かす',d:'ヒット率が少し下がるだけで、平均時間がどれだけ悪くなるかを見ます。',run(el){el.innerHTML=rg('h','ヒット率',0,100,90)+rg('c','キャッシュ（ナノ秒）',1,50,10)+rg('m','主記憶（ナノ秒）',50,600,100,10)+`<div class="hb"><small>平均</small><i data-w></i></div><p class="calc" data-o="r"></p>`;
  live(el,()=>{const h=val(el,'h')/100,c=val(el,'c'),m=val(el,'m'),a=h*c+(1-h)*m;out(el,'h',h.toFixed(2));out(el,'c',c);out(el,'m',m);q(el,'[data-w]').style.width=a/m*100+'%';out(el,'r',`${h.toFixed(2)}×${c} ＋ ${(1-h).toFixed(2)}×${m} ＝ ${+a.toFixed(1)}ナノ秒（主記憶だけの ${+(m/a).toFixed(1)}倍の速さ）`)})}},
@@ -5323,15 +5357,42 @@ const gn=k=>G.find(g=>g.k==k)?.n||'自分の用語';
 const KEY='fe-note-v1',IV=[0,1,3,7,14,30];
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const blank=()=>({r:{},c:{},days:{},set:{exam:'',goal:10,u:0},reset:0});
-const merge=(a,b)=>{const o=blank();o.reset=Math.max(a.reset||0,b.reset||0);
-  for(const f of ['r','c'])for(const s of [a,b])for(const k in s[f]||{}){const v=s[f][k];if(v.u>=(f=='r'?o.reset:0)&&(!o[f][k]||v.u>o[f][k].u))o[f][k]=v}
-  for(const s of [a,b])for(const k in s.days||{})o.days[k]=Math.max(o.days[k]||0,s.days[k]);
-  o.set=(b.set?.u||0)>(a.set?.u||0)?b.set:a.set||o.set;return o};
-let S=blank();
-try{S=merge(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+// 並び順をそろえた文字にして比べる
+const canon=x=>x&&typeof x=='object'?Array.isArray(x)?x.map(canon):Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x,cs=x=>JSON.stringify(canon(x??null));
+// 2つの記録を合わせる：用語や問題ごとに新しい方を残す。同じ時刻なら、どの端末でも同じ方を選ぶ
+const merge=(a,b)=>{const o=blank(),rt=x=>x.reset||0;o.reset=Math.max(rt(a),rt(b));const ab=[a,b],rd=o.reset?(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(o.reset)):'';
+  const nw=(w,v)=>v.u>w.u||v.u==w.u&&cs(v)>cs(w)?v:w,
+  // 授業と章末テストは、どちらかの端末で終わっていれば「終わり」を残す
+  les=(w,v)=>{const r={...nw(w,v)};for(const f of ['st','ok','s'])if(w[f]!=null||v[f]!=null)r[f]=Math.max(w[f]||0,v[f]||0);if(w.f&&v.f)r.f=w.f<v.f?w.f:v.f;else if(w.f||v.f)r.f=w.f||v.f;return r};
+  for(const f of ['r','c'])for(const s of ab)for(const k in s[f]||{}){const v=s[f][k],w=o[f][k];if(!(v.u>=(f=='r'?o.reset:0)))continue;o[f][k]=!w?v:f=='r'&&k.startsWith('k:')?les(w,v):nw(w,v)}
+  for(const s of ab)for(const k in s.days||{})if(rt(s)==o.reset||k>rd)o.days[k]=Math.max(o.days[k]||0,s.days[k]);
+  // 設定は、項目ごとに新しい方。模擬試験と章末テストの結果は、両方の端末の分を合わせる
+  const sa=a.set||{},sb=b.set||{},t={},at=(s,f)=>s.t?.[f]??s.u??0;
+  for(const f of new Set([sa,sb].flatMap(s=>[...Object.keys(s),...Object.keys(s.t||{})]))){if(['u','t','mk','ck'].includes(f))continue;const p=at(sa,f),q=at(sb,f),v=q>p||q==p&&cs(sb[f])>cs(sa[f])?sb[f]:sa[f];t[f]=Math.max(p,q);if(v===undefined)delete o.set[f];else o.set[f]=v}
+  o.set.t=t;o.set.u=Math.max(sa.u||0,sb.u||0);const live=ab.filter(s=>rt(s)==o.reset);
+  if(live.some(s=>s.set?.mk)){const n={};for(const s of live){const c={};for(const x of s.set?.mk||[]){const k=cs(x);c[k]=(c[k]||0)+1}for(const k in c)n[k]=Math.max(n[k]||0,c[k])}
+    o.set.mk=Object.entries(n).flatMap(([k,c])=>Array.from({length:c},()=>JSON.parse(k))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:cs(x)<cs(y)?-1:1).slice(-10)}
+  if(live.some(s=>s.set?.ck)){o.set.ck={};for(const s of live)for(const k in s.set?.ck||{}){const v=s.set.ck[k],w=o.set.ck[k];o.set.ck[k]=!w||(v.p||0)>(w.p||0)||(v.p||0)==(w.p||0)&&cs(v)>cs(w)?v:w}}
+  return o};
+// 読み込む記録は、決まった形の値だけを受け取る（壊れた記録や、細工された記録データへの備え）
+const safe=j=>{const o=blank(),ob=x=>x&&typeof x=='object'&&!Array.isArray(x),ID=k=>typeof k=='string'&&/^[\w:.-]{1,60}$/.test(k)&&k!='__proto__',DT=x=>typeof x=='string'&&/^\d{4}-\d\d-\d\d$/.test(x),N=x=>typeof x=='number'&&isFinite(x),tx=(x,n)=>String(x??'').slice(0,n);if(!ob(j))throw Error('形式');
+  for(const k in ob(j.r)?j.r:{})if(ID(k)&&ob(j.r[k])){const v={};for(const f in j.r[k])if(/^\w{1,4}$/.test(f)&&(N(j.r[k][f])||DT(j.r[k][f])))v[f]=j.r[k][f];o.r[k]=v}
+  for(const k in ob(j.c)?j.c:{})if(ID(k)&&ob(j.c[k])){const c=j.c[k];o.c[k]={t:tx(c.t,80),d:tx(c.d,500),p:tx(c.p,500),g:'own',u:N(c.u)?c.u:0,...(c.del?{del:1}:{})}}
+  for(const k in ob(j.days)?j.days:{})if(DT(k)&&N(j.days[k]))o.days[k]=j.days[k];
+  o.reset=N(j.reset)?j.reset:0;const s=ob(j.set)?j.set:{},t=o.set;if(ob(s.t)){t.t={};for(const k in s.t)if(/^[a-z]{1,8}$/.test(k)&&N(s.t[k]))t.t[k]=s.t[k]}for(const k of ['goal','u','tier','ext','lb','deep'])if(N(s[k]))t[k]=s[k];
+  if(DT(s.exam))t.exam=s.exam;if(s.gm===null||N(s.gm))t.gm=s.gm;for(const k of ['rs','last'])if(ID(s[k]))t[k]=s[k];if(![1,2,3].includes(t.tier))delete t.tier;
+  if(ob(s.pl)&&DT(s.pl.d))t.pl={d:s.pl.d,sc:s.pl.sc=='a'?'a':'t'};const z=s.rz;if(ob(z)&&Array.isArray(z.q)&&z.q.every(ID)&&N(z.i)&&N(z.ok))t.rz={q:z.q,i:z.i,ok:z.ok,ng:(Array.isArray(z.ng)?z.ng:[]).filter(ID)};
+  if(Array.isArray(s.mk))t.mk=s.mk.filter(x=>ob(x)&&DT(x.d)&&(x.k=='A'||x.k=='B')&&N(x.ok)&&N(x.n)&&x.n>0).map(x=>({d:x.d,k:x.k,ok:x.ok,n:x.n})).slice(-10);return o};
+let S=blank(),saveNG=false;
+{let raw=null;try{raw=localStorage.getItem(KEY);if(raw)S=merge(S,safe(JSON.parse(raw)))}catch{try{if(raw)localStorage.setItem(KEY+'-bad',raw)}catch{}}} // 読めない記録は、上書きせずに控えを残す
 // 初期設定：用語は「重要」まで。授業を終えた分野から、少しずつ出す。前の版から使っている人の範囲と1日の語数は変えない
 const fixS=()=>{const s=S.set,ks=Object.keys(S.r);if(s.tier==null)s.tier=2;if(s.ext==null)s.ext=ks.some(k=>/^j[yz]/.test(k))?1:0;if(s.gm===undefined)s.gm=s.goal!=null&&s.goal!=10&&!s.pl?.d?s.goal:null};fixS();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// 設定は、変えた項目ごとに時刻を付ける（端末どうしで合わせるとき、項目ごとに新しい方を残すため）
+const snap=()=>{const o={};for(const k in S.set)if(k!='u'&&k!='t')o[k]=cs(S.set[k]);return o};let base=snap();
+const stamp=()=>{const n=snap(),t={...S.set.t},w=Date.now();for(const k of new Set([...Object.keys(n),...Object.keys(base)]))if((n[k]??'null')!=(base[k]??'null'))t[k]=w;else t[k]??=0;S.set.t=t;base=n},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveNG=false}catch{saveNG=true}};
+const save=()=>{stamp();keep();SY.soon()};
+// 同じアプリを2つ開いているとき、もう一方で進めた分を取り込む
+addEventListener('storage',e=>{if(e.key!=KEY||!e.newValue)return;try{S=merge(S,safe(JSON.parse(e.newValue)));fixS();base=snap()}catch{}});
 const D0=Date.UTC(2026,0,1),dn=x=>x?Math.round((Date.parse(x+'T00:00Z')-D0)/864e5):'';
 const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
 
@@ -5405,7 +5466,7 @@ const chip=(act,v,txt,on)=>`<button data-a="${act}" data-v="${esc(v)}" aria-pres
 const V={
 home(){const ex=S.set.exam,left=ex?dn(ex)-dn(day()):null,m=menu(),nx=m.findIndex(x=>!x.d),mk=mkLoad(),z0=rzQ(),n=LK.filter(lsOK).length,x=crsNx(),C=2*Math.PI*44,first=!Object.keys(S.r).length,t=today(),
   lk2=(i,n,d,v)=>`<button data-a="tab" data-v="${v}">${ic(i)}<strong>${n}</strong><em>${d}</em><u>›</u></button>`,more=allLs()&&!plR()&&tier()<3;
-  return `<h1 class="vh">ホーム</h1><div class="nar" style="margin:auto">
+  return `<h1 class="vh">ホーム</h1><div class="nar hm"><div>${saveNG?'<p class="warn">学習の記録を、この端末に保存できていません。空き容量や、プライベートブラウズになっていないかを確かめてください。</p>':''}
   ${left!=null&&left>=0?`<button class="exm" data-a="tab" data-v="plan" style="width:100%"><span>${left?'試験まで':'今日が試験日です'}</span><span>${left?`あと${left}日　`:''}›</span></button>`:first?'':`<button class="exm" data-a="tab" data-v="conf" style="width:100%"><span>受ける日を決めて登録する</span><span>›</span></button>`}
   ${first?'<h1 style="font-size:27px;line-height:1.45;margin:6px 0 8px">はじめての人が、<br>合格するまでのコース</h1><p>パソコンやプログラムの知識は、いりません。毎日このボタンを押すと、次にすることが順番に始まります。</p>':t.back?'<p class="msg">おかえりなさい。たまった分は気にせず、できる所から始めましょう。</p>':''}
   ${mk?`<button class="cont" data-a="mkres" style="margin:0 0 14px"><small>途中の模擬試験</small><strong>${MK[mk.k].n}の続き</strong><span>残り ${mmss(mk.left)}</span></button>`:''}
@@ -5413,10 +5474,10 @@ home(){const ex=S.set.exam,left=ex?dn(ex)-dn(day()):null,m=menu(),nx=m.findIndex
   ${m.length&&!first?`<h2 class="sech b" style="margin-top:22px">今日すること</h2><div class="menu">${m.map((x,i)=>`<button class="${x.d?'d':i==nx?'nx':''}" data-a="${x.a}" data-v="${x.v??''}"><i>${x.d?'✓':''}</i><span><strong>${esc(x.n)}</strong><small>${esc(x.s)}</small></span><em>›</em></button>`).join('')}</div>`:''}
   ${more?`<button class="cont" data-a="tier" data-v="${tier()+1}"><small>${tier()==1?'必修':'重要まで'}の用語を、ひと通り見ました</small><strong>${tier()==1?'「重要」の用語へ進む':'「発展」の用語へ進む'}</strong><span>あと${T.filter(x=>x.v==tier()+1&&fresh(x)).length}語。毎日のカードに、少しずつ加わります。</span></button>`:''}
   ${z0?`<button class="alt" data-a="resume">問題の続きから（${z0.i+1} / ${z0.l.length}）</button>`:''}
-  <h2 class="sech b">合格までの道のり</h2>
+  ${first?`<button class="alt" id="jn" data-a="tab" data-v="conf" ${SY.ready()?'':'hidden'}>ほかの端末の続きから始める</button>`:''}</div><div><h2 class="sech b">合格までの道のり</h2>
   <div class="prg"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/>${n?`<circle class="f" cx="50" cy="50" r="44" transform="rotate(-90 50 50)" stroke-dasharray="${Math.max(1,n/LK.length*C)} ${C}"/>`:''}</svg><div><strong>${n}</strong><small>/ ${LK.length}授業</small></div></div>
   <div>${pbar(Math.round(CH.filter((_,i)=>ctOK(i)).length/CH.length*100),`章末テスト（${CH.filter((_,i)=>ctOK(i)).length} / ${CH.length}）`)}${pbar(Math.round(FN().reduce((a,x)=>a+x.c/x.m,0)/FN().length*100),'仕上げ')}<p class="fire">${ic('fire')}連続 ${streak()}日</p></div></div>
-  <div class="rvw" style="margin-top:20px">${lk2('book','コースの全体',`全${CH.length}章`,'road')}${lk2('tune','学習の計画',lsPer()?`1日 ${lsPer()}授業`:'仕上げ中','plan')}${lk2('cal','学習の記録','カレンダー・定着','log')}</div></div>`},
+  <div class="rvw" style="margin-top:20px">${lk2('book','コースの全体',`全${CH.length}章`,'road')}${lk2('tune','学習の計画',lsPer()?`1日 ${lsPer()}授業`:'仕上げ中','plan')}${lk2('cal','学習の記録','カレンダー・定着','log')}</div></div></div>`},
 road(){const x=crsNx(),cur=x?.t=='l'?LS[x.k].ch:x?.t=='c'?x.i:x?.t=='f'?99:-1,row=(d,nx,a,v,n,sm)=>`<button class="${d?'d':nx?'nx':''}" data-a="${a}" data-v="${v}"><i>${d?'✓':''}</i><span><strong>${esc(n)}</strong><small>${sm}</small></span><em>›</em></button>`,F=FN();
   return `<div class="nar"><button class="link" data-a="tab" data-v="home">← ホーム</button><h1 style="margin-top:4px">合格コース</h1><p class="sub">上から順に進めます。知っている所は、開いて「確認問題だけ解く」を選べます。</p>
   <div class="toc">${CH.map((c,i)=>{const n=c.l.filter(lsOK).length;return `<details ${i==cur?'open':''}><summary><span>${c.n}　${c.t}<br><small class="sub">${n} / ${c.l.length}授業${ctOK(i)?'・章末テスト合格':''}</small></span></summary><div class="body"><p class="sub">${c.d}</p><div class="menu c">${c.l.map(k=>{const p=lsPart(k),d=p.every(Boolean);return row(d,x?.k==k,'lsn',k,LS[k].n,d?'終了':p[0]?`授業は終了。残り：${[!p[1]&&'用語',!p[2]&&'確認問題'].filter(Boolean).join('・')}`:`約${lsM(k)}分`)}).join('')}${row(ctOK(i),x?.t=='c'&&x.i==i,'ct',i,c.n+'の章末テスト',ctR(i).n?`最高 ${ctR(i).s} / 10問`:'10問・7問以上で合格')}</div></div></details>`}).join('')}
@@ -5470,15 +5531,16 @@ list(){const deepL=!ls.q&&!ls.f&&ls.g;return tseg('ls')+`<label style="margin:0 
   <div class="chips">${chip('lf','','ジャンル',!ls.f)}${chip('lf','weak','苦手',ls.f=='weak')}${chip('lf','star','★',ls.f=='star')}<button data-a="add" style="margin-left:auto">＋ 追加</button></div>
   ${form?`<form id="tf" class="form"><label>用語<input id="ft" required maxlength="80" value="${esc(form.t)}"></label><label>意味<textarea id="fd" rows="3" required maxlength="500">${esc(form.d)}</textarea></label><label>覚え方・メモ<textarea id="fp" rows="2" maxlength="500">${esc(form.p)}</textarea></label><button class="go">保存する</button><button type="button" class="alt" data-a="cancel">やめる</button></form>`:''}
   <div id="rows" style="margin-top:20px">${rows()}</div>`},
-conf(){return `<h1 class="vh">設定</h1>${note?`<p class="msg">${esc(note)}</p>`:''}
+conf(){return `<h1 class="vh">設定</h1>${note?`<p class="msg">${esc(note)}</p>`:''}<h2 style="margin-top:8px">スマホとパソコンの同期</h2><div id="syb">${SY.box()}</div><h2>学習の設定</h2>
   <div class="two" style="margin-top:20px"><label>試験日<input id="exam" type="date" value="${esc(S.set.exam)}"></label>
   <label>新しく覚える用語（1日）<select id="goal"><option value="" ${S.set.gm==null?'selected':''}>自動（試験日から計算）</option>${[...new Set([0,5,10,15,20,30,...(S.set.gm==null?[]:[S.set.gm])])].map(n=>`<option ${S.set.gm===n?'selected':''} value="${n}">${n}語</option>`).join('')}</select></label></div><p class="sub">自動では、試験日の7日前までに終わる語数になります（少なくとも10語）。試験日がないときも10語です。授業に出る用語は、これとは別に授業の中で覚えます。</p>
   ${tierS()}<p class="sub">必修は最初からある基本の語、重要はよく問われそうな語、全部にすると細かい規格や法律の名前まで出ます。重要かどうかはAIが判断した目安です。</p>
   <div class="set"><h3>おまけの問題</h3><div class="chips">${chip('ext','0','表示しない',!S.set.ext)}${chip('ext','1','表示する',S.set.ext)}</div></div><p class="sub">高校の「情報Ⅰ」と共通テスト型の112問です。基本情報の試験対策には必須ではなく、進み具合にも数えません。</p>
-  <h2>オフライン</h2><p class="sub" id="offs">${esc(OFF.txt())}</p><button class="alt" data-a="chkup">新しい版があるか確かめる</button><h2>記録</h2><p class="sub">学習記録は、この端末のこのアプリの中だけに保存されます。電波がなくても残ります。</p>
-  <div class="toc"><details><summary><span>別の場所へ記録を移す</span></summary><div class="body"><p class="sub">「書き出す」で出た文字を控え、移した先で貼り付けて「読み込む」を押します。読み込んでも今の記録は消えず、用語や問題ごとに新しい方が残ります。</p><label>記録データ<textarea id="bk" rows="4"></textarea></label><div class="two"><button class="alt" data-a="exp">書き出す</button><button class="alt" data-a="imp">読み込む</button></div></div></details>
-  <details><summary><span>学習記録を消す</span></summary><div class="body"><p class="sub">定着度と★を消します。追加した用語は残ります。元に戻せません。</p><button class="go danger" data-a="wipe">記録を消す</button></div></details></div>
+  <h2>オフライン</h2><p class="sub" id="offs">${esc(OFF.txt())}</p><button class="alt" data-a="chkup">新しい版があるか確かめる</button><h2>記録</h2><p class="sub">${SY.on()?'学習記録は、この端末に保存し、暗号化して同期の置き場所にも送っています。':'学習記録は、この端末のこのアプリの中だけに保存されます。'}電波がなくても残ります。</p>
+  <div class="toc"><details><summary><span>記録をファイルで移す</span></summary><div class="body"><p class="sub">前の端末で「ファイルに保存」を押し、メールやUSBなどで移して、新しい端末で開きます。</p><div class="two"><button class="alt" data-a="fsv">ファイルに保存</button><label class="alt fsl">ファイルから読み込む<input type="file" id="ffl" accept=".json,application/json"></label></div><p class="sub">文字で移すこともできます。「書き出す」で出た文字を控え、移した先で貼り付けて「読み込む」を押します。読み込んでも今の記録は消えず、用語や問題ごとに新しい方が残ります。</p><label>記録データ<textarea id="bk" rows="4"></textarea></label><div class="two"><button class="alt" data-a="exp">書き出す</button><button class="alt" data-a="imp">読み込む</button></div></div></details>
+  <details><summary><span>学習記録を消す</span></summary><div class="body"><p class="sub">${SY.on()?"同期しているほかの端末でも消えます。":""}定着度と★を消します。追加した用語は残ります。元に戻せません。</p><button class="go danger" data-a="wipe">記録を消す</button></div></details></div>
   <h2>このアプリについて</h2><div class="toc">
+  <details><summary><span>パソコンのキーボードで使う</span></summary><div class="body"><dl class="use"><dt>1〜4</dt><dd>選択肢を選ぶ</dd><dt>Enter</dt><dd>次の問題へ</dd><dt>スペース</dt><dd>カードの意味を見る</dd><dt>← →</dt><dd>授業、用語、模擬試験の前後へ</dd><dt>/</dt><dd>用語を検索する</dd><dt>Esc</dt><dd>用語の説明を閉じる</dd></dl></div></details>
   <details><summary><span>出典と正確さ</span></summary><div class="body"><p>過去問ベースの${IPA.filter(q=>q.full).length}問は、IPA公開問題の題材と数値を使って短く書き直し、正解をIPAの解答例と照合しました。残りの${IPA.filter(q=>!q.full).length}問は、題材名と原文へのリンクだけを載せています。</p>
   <p>用語${T.length}語は、IPAシラバス Ver.9.2 の用語例を全分野たどって選びました。さらに、2027年度からの新しいシラバスの案（Ver.2.0.2、2026年12月22日掲載）と見比べて、${NEW26.length}語を加えました。説明はAIが書き、すべて要旨を資料と照合しました。照合が済んでいない${HID}語は、表示していません。用語ごとに、確かめるためのリンクを付けています。「学習」「費用」のような一般的な語、作業手順の名前、家電の名前などは入れていません。</p><p>照合に使った資料は、IPA、総務省、日本規格協会などの公的なもののほか、Wikipedia、試験対策サイト、企業の解説記事が多くを占めます。要旨が合うかの確認で、一字一句の保証ではありません。</p><p>コースの授業${LK.length}回と、その中の質問${LQ.length}問もAIが書いたものです。計算と、1行ずつ動かすプログラムは検算しましたが、すべての文を資料と照合したわけではありません。</p><p>教科書の本文、詳しい解説、講義52本もAIが書いたものです。全文を読み直し、計算と数値を計算し直し、公開問題の年度と件数は問題のデータから数え、スクラムや取適法などの一部は公的な資料や原典で確かめました。すべての文に出典があるわけではありません。身近な例やたとえ、触って試す教材、自作の科目Aの問題は、資料との照合をしていません（計算の答えは、計算し直して確かめました）。</p><p>科目B 対策の${KB.length}問は自作です。アルゴリズムの${KB.filter(k=>k.tr).length}問は、プログラムを実際に動かし、正解だけが正しく動き、ほかの選択肢では誤りになることを確かめました。セキュリティの${KB.filter(k=>!k.tr).length}問は、本文の条件から正解を決めています。傾向は、IPAの公開問題を数えたものです。</p><p>おまけの共通テスト型の${JY.length}題（小問${JY.length*4}問）も自作です。大学入学共通テスト「情報Ⅰ」の出し方を参考に、場面と数値を作りました。プログラムは実際に動かし、数値は計算し直して確かめています。情報の仕組みとセキュリティの小問は、本文の条件から正解を決めました。</p><p>「情報Ⅰの知識」の${JZ.length}問も自作です。大学入試センター、文部科学省、文化庁、特許庁の資料と、情報Ⅰの学習サイトで範囲と知識を確かめ、計算の答えは計算し直しました。法律の説明は2026年12月に確かめたものです。</p>
   <p class="src">${lk('https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/index.html','IPA 公開問題')}${lk('https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kpe-att/syllabus_fe_ver9_2.pdf','IPA シラバス')}${lk('https://www.ipa.go.jp/shiken/syllabus/dbu78f000000603k-att/syllabus_fe_ver2_0_2.pdf','新シラバス案')}</p></div></details>
@@ -5535,8 +5597,8 @@ const tlist=l=>{cur=l;return `<div class="hrow tl"><span class="sub">押すと�
 const trow=t=>`<button class="tr" data-a="term" data-v="${t.id}"><i class="dot l${lv(t.id)}"></i><strong>${esc(t.t)}</strong>${t.v==1?'<small class="tg">必修</small>':''}<span>${esc(t.d)}</span></button>`;
 let ovY=0,ovF=null;
 function ovOpen(o){if(P?.on)play(false);ovF=document.activeElement?.dataset?.v;ov=o;ovDraw()}
-function ovClose(re=1){if(!ov)return;const was=ov;ov=null;const e=$('#ov');e.hidden=true;e.innerHTML='';document.documentElement.classList.remove('lock');app.inert=false;$('#nav').inert=false;if(re&&was.l){const y=scrollY;draw();scrollTo(0,y);const f=[...document.querySelectorAll('.tr')].find(x=>x.dataset.v==(was.l[was.i]?.id));if(f){f.focus({preventScroll:true});const q=f.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight-80)f.scrollIntoView({block:'center'})}}}
-function ovDraw(){const e=$('#ov');e.hidden=false;document.documentElement.classList.add('lock');app.inert=true;$('#nav').inert=true;
+function ovClose(re=1){if(!ov)return;const was=ov;ov=null;const e=$('#ov');e.hidden=true;e.innerHTML='';document.documentElement.classList.remove('lock');document.body.classList.remove('dr');app.inert=false;$('#nav').inert=false;if(re&&was.l){const y=scrollY;draw();scrollTo(0,y);const f=[...document.querySelectorAll('.tr')].find(x=>x.dataset.v==(was.l[was.i]?.id));if(f){f.focus({preventScroll:true});const q=f.getBoundingClientRect();if(q.top<70||q.bottom>innerHeight-80)f.scrollIntoView({block:'center'})}}}
+function ovDraw(){const e=$('#ov');e.hidden=false;const dr=!!ov.l&&WD.matches;e.classList.toggle('dr',dr);e.setAttribute('aria-modal',!dr);document.body.classList.toggle('dr',dr);document.documentElement.classList.toggle('lock',!dr);app.inert=$('#nav').inert=!dr;
   if(ov.lab){const x=LAB[ov.lab];e.innerHTML=`<div class="ovi"><div class="top"><button class="link" data-a="oclose">✕ 閉じる</button><span></span></div><h1>${x.t}</h1><p class="sub">${x.d}</p><div class="lab"></div></div>`;x.run(e.querySelector('.lab'))}
   else{const t=ov.l[ov.i],b=secN[t.sec],n=ov.l.length;e.innerHTML=`<div class="ovi tm1"><div class="top"><button class="link" data-a="oclose">✕ 閉じる</button><span>${ov.i+1} / ${n}</span>${star(t.id)}</div>
     <div class="one"><p class="sub">${b?gn(t.g)+'・'+b.n:'自分の用語'}${t.v?'　'+['必修','重要','発展'][t.v-1]:''}</p><h1>${esc(t.t)}</h1><p class="d">${esc(t.d)}</p>${t.p?`<p class="pt">${esc(t.p)}</p>`:''}
@@ -5729,8 +5791,8 @@ function ctV(){const s=ses,i=s.ct,ok=s.ok>=7,ks=[...new Set(s.ng.map(q=>q.sec))]
   ${s.ng.length?`<h2>間違えた問題</h2><div class="toc">${s.ng.map(t=>`<div class="row"><strong>${esc(qName(t))}</strong><p>正解：${esc(t.a[0])}</p><p class="sub">${esc(t.e)}</p></div>`).join('')}</div>`:''}`}
 // ---- 模擬試験：途中の解答は端末に残し、画面を離れると時計も止まる ----
 const MK={A:{n:'科目A',m:90,c:60},B:{n:'科目B',m:100,c:20}},MKK='fe-note-mock';
-const mkLoad=()=>{try{const m=JSON.parse(localStorage.getItem(MKK));return m&&MK[m.k]&&m.left>0&&m.q.every(i=>QI.has(i))?m:null}catch{return null}},mkClear=()=>{try{localStorage.removeItem(MKK)}catch{}},
-mkSave=()=>{if(ses?.mode=='mock')try{localStorage.setItem(MKK,JSON.stringify(ses.m))}catch{}},mkN=m=>m.q.filter((_,i)=>m.a[i]!=null).length;
+const mkLoad=()=>{try{const m=JSON.parse(localStorage.getItem(MKK));return m&&MK[m.k]&&m.left>0&&m.q.every(i=>QI.has(i))?m:null}catch{return null}},mkClear=()=>{try{localStorage.removeItem(MKK);localStorage.setItem(MKK+'-x',Date.now())}catch{}SY.soon()},
+mkSave=q=>{if(ses?.mode!='mock')return;if(!q)ses.m.u=Date.now();try{localStorage.setItem(MKK,JSON.stringify(ses.m))}catch{}if(!q)SY.soon()},mkN=m=>m.q.filter((_,i)=>m.a[i]!=null).length;
 // 科目Aはテクノロジ41・マネジメント7・ストラテジ12、科目Bはアルゴリズム16・セキュリティ4。
 // まだ解いていない問題を先に、なければ前に解いたのが古い順に選ぶ。似た問題（同じ答えの語句）は1回の試験に重ねない
 function mkPick(k){const w=q=>rec(q.id).n?rec(q.id).a||1:0,S0=new Set(),key=q=>/[^\d.,\/%倍回通り個]/.test(q.a[0])?q.a[0]:q.id,tk=(l,n)=>{const s=shuf(l).sort((a,b)=>w(a)-w(b)),h=[],o=[];for(const q of s){if(h.length>=n)break;if(S0.has(key(q))){o.push(q);continue}S0.add(key(q));h.push(q)}return[...h,...o].slice(0,n)},g=q=>G.findIndex(x=>x.k==q.g);
@@ -5738,7 +5800,7 @@ function mkPick(k){const w=q=>rec(q.id).n?rec(q.id).a||1:0,S0=new Set(),key=q=>/
   const l=QB.filter(q=>q.k=='B'),al=v=>l.filter(q=>q.kb&&q.kb.kd!='sec'&&q.kb.lv==v);return[...tk(al(1),5),...tk(al(2),6),...tk(al(3),5),...tk(l.filter(q=>q.g=='sec'),4)]}
 function mkNew(k){const q=mkPick(k);mkOpen({k,q:q.map(x=>x.id),o:q.map(()=>shuf([0,1,2,3])),a:{},f:{},i:0,left:MK[k].m*60})}
 function mkOpen(m){if(!m){draw(1);return}tab='mock';ses={mode:'mock',m,ls:0,t:Date.now(),sv:0};mkSave();draw(1)}
-setInterval(()=>{if(ses?.mode!='mock')return;const s=ses,n=Date.now(),d=(n-s.t)/1000;s.t=n;if(document.hidden)return;s.m.left-=Math.max(0,Math.min(2,d));if(s.m.left<=0){mkEnd(1);return}if(n-s.sv>1e4){s.sv=n;mkSave()}const e=$('#mt');if(e){e.textContent=mmss(s.m.left);e.classList.toggle('low',s.m.left<300)}},1000);
+setInterval(()=>{if(ses?.mode!='mock')return;const s=ses,n=Date.now(),d=(n-s.t)/1000;s.t=n;if(document.hidden)return;s.m.left-=Math.max(0,Math.min(2,d));if(s.m.left<=0){mkEnd(1);return}if(n-s.sv>1e4){s.sv=n;mkSave(1)}const e=$('#mt');if(e){e.textContent=mmss(s.m.left);e.classList.toggle('low',s.m.left<300)}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)mkSave()});
 function mkEnd(up){const m=ses.m,r=m.q.map((id,i)=>{const q=QI.get(id),v=m.a[i];return{q,s:v==null?null:m.o[i][v]}});mkClear();
   for(const x of r)if(x.s!=null)rate(x.q.id,x.s?'ng':'ok');
@@ -5783,8 +5845,8 @@ function seek(t){P.done=false;P.t=Math.max(0,Math.min(P.L.len-.001,t));if(P.on)s
 function mount(){if(P){P.on=false;hush();P=null}if(!$('#cv'))return;const lk0=lecOf(bk.s);P={k:lk0,L:LEC.L[lk0],t:0,on:false,tok:0,sp:false};P.t=P.L.sc[0].t*.9;paint();P.t=0;$('#sk').value=0;$('#tm').textContent='0:00 / '+mmss(P.L.len);$('#sp').textContent=rateV+'倍';voBtn()}
 addEventListener('resize',()=>paint());try{document.fonts.addEventListener('loadingdone',()=>{if(P&&!P.on&&P.t>0)paint();else if(P&&!P.on)mount()})}catch{}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&P?.on)play(false)});
-function draw(top){app.innerHTML=ses?sesView():V[tab]();const full=!!ses||tab=='book'&&!!bk.s,nv=tab=='prac'&&/^(weak|star)$/.test(pr.set)?'rev':{study:'list',cond:'prac',mock:'prac',log:'home',plan:'home',road:'home'}[tab]||tab;OFF.show(full);$('claude-header b').textContent=tab=='home'?'基本情報ノート':TT[tab]||tabs.find(x=>x[0]==nv)[1];$('#nav').hidden=full;document.body.classList.toggle('s',full);
-  $('#nav div').innerHTML=tabs.map(([k,n])=>`<button data-a="tab" data-v="${k}" ${nv==k?'aria-current="page"':''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>${n}</button>`).join('');mount();if(top)scrollTo(0,0)}
+function draw(top){app.innerHTML=ses?sesView():V[tab]();const full=!!ses||tab=='book'&&!!bk.s,nv=tab=='prac'&&/^(weak|star)$/.test(pr.set)?'rev':{study:'list',cond:'prac',mock:'prac',log:'home',plan:'home',road:'home'}[tab]||tab;OFF.show(full);$('header b').textContent=tab=='home'?'基本情報ノート':TT[tab]||tabs.find(x=>x[0]==nv)[1];$('#nav').hidden=full;document.body.classList.toggle('s',full);
+  $('#nav div').innerHTML=tabs.map(([k,n])=>`<button data-a="tab" data-v="${k}" ${nv==k?'aria-current="page"':''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>${n}</button>`).join('');pc();mount();if(top)scrollTo(0,0)}
 const setTab=k=>{if(OFF.go(k))return;ovClose(0);tab=k;pr.set='';pr.gd='';bk.ch='';bk.s='';ls.g='';ls.s='';ls.q='';ls.f='';note='';form=null;ses=null;draw(1)};
 const A={
 chkup(v,b){OFF.check(b)},
@@ -5842,7 +5904,7 @@ lf(v){ls.f=v;ls.g='';ls.s='';draw()},add(){form={t:'',d:'',p:''};draw();$('#ft')
 edit(v){ovClose(0);tab='list';form={id:v,...S.c[v]};draw(1);$('#ft').focus()},
 del(v,b){if(b.dataset.sure){S.c[v]={del:1,t:'',d:'',p:'',g:'own',u:Date.now()};save();ovClose(0);draw()}else{b.dataset.sure=1;b.textContent='本当に削除する'}},
 exp(){const e=$('#bk');e.value=JSON.stringify(S);e.select();navigator.clipboard?.writeText(e.value).catch(()=>{})},
-imp(){try{const j=JSON.parse($('#bk').value);if(!j.r||!j.c)throw 0;S=merge(S,j);fixS();save();note='記録を読み込みました。'}catch{note='読み込めませんでした。書き出した文字をすべて貼り付けてください。'}draw(1)},
+imp(){try{const j=JSON.parse($('#bk').value);if(!j.r||!j.c)throw 0;const q=safe(j);if(q.reset<S.reset){for(const k in q.r)q.r[k].u=Math.max(q.r[k].u||0,S.reset);q.reset=S.reset}S=merge(S,q);base=snap();fixS();save();note='記録を読み込みました。'}catch{note='読み込めませんでした。書き出した文字をすべて貼り付けてください。'}draw(1)},
 wipe(v,b){if(b.dataset.sure){S.r={};S.days={};S.reset=Date.now();S.set={...S.set,mk:[],rz:null,u:Date.now()};mkClear();save();note='学習記録を消しました。';draw(1)}else{b.dataset.sure=1;b.textContent='本当に消す'}}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
@@ -5872,10 +5934,88 @@ const OFF=(()=>{let st=navigator.serviceWorker?'':'no',nw=false,wait=null;
  const ask=()=>{if(navigator.onLine!==false)navigator.serviceWorker?.controller?.postMessage('check')};
  const check=b=>{const t='新しい版があるか確かめる',end=x=>{clearTimeout(wait);wait=null;b.textContent=x;setTimeout(()=>{b.textContent=t},4000)};if(!navigator.serviceWorker?.controller||navigator.onLine===false)return end('電波のある場所で、もう一度試してください');b.textContent='確かめています…';check.f=end;wait=setTimeout(()=>end('つながりませんでした'),20000);ask()};
  if(navigator.serviceWorker){navigator.serviceWorker.addEventListener('message',e=>{const m=e.data;if(m=='fail'){if(navigator.onLine!==false&&tries<3)setTimeout(ask,[5e3,2e4,6e4][tries++])}else tries=0;if(m=='new'){nw=true;if(!used)go()}let b0=!!wait;if(wait&&check.f)check.f(m=='new'?'新しい版にします…':m=='same'?'最新の版です':'つながりませんでした');if(m=='new'&&b0){b0=false;setTimeout(()=>go(),900)}show()});
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{st='ok';show()},()=>{st='no';show()});
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{st='ok';show();setTimeout(ask,1500)},()=>{st='no';show()});
   navigator.storage?.persist?.().catch(()=>{});
   addEventListener('online',()=>{show();ask()});addEventListener('offline',show);let last=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>6e5){last=Date.now();ask()}})}
  return{txt,show,check,go,back}})();
+// ---- 端末の同期：名前もメールも使わず、16文字の「同期コード」だけでつなぐ ----
+// 記録はコードから作った鍵で暗号化してから送る。置き場所の住所は sync.json に書く
+const SY=(()=>{const CK=KEY+'-sync',AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',te=new TextEncoder(),td=new TextDecoder(),OT='koudo-note-v1-sync',ON='高度情報ノート';
+ const ld=k=>{try{const c=JSON.parse(localStorage.getItem(k));return c&&/^[0-9A-Z]{16}$/.test(c.code)?c:null}catch{return null}},st=x=>{try{x?localStorage.setItem(CK,JSON.stringify(x)):localStorage.removeItem(CK)}catch{}};
+ let c=ld(CK),url='',cfg=0,msg='',bad=false,run=null,more=false,tm=0,shown=false,inp='';
+ const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+ const norm=s=>String(s).normalize('NFKC').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,''),fmt=s=>s.match(/.{1,4}/g).join('-');
+ const mkCode=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>AB[x&31]).join('');
+ const derive=async code=>{const k=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveBits']),u=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode(KEY+'/sync'),iterations:250000},k,384));return{code,id:[...u.subarray(0,16)].map(x=>x.toString(16).padStart(2,'0')).join(''),k:b64(u.subarray(16))}};
+ const key=()=>crypto.subtle.importKey('raw',un(c.k),'AES-GCM',false,['encrypt','decrypt']),pipe=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
+ const enc=async t=>{let u=te.encode(t),z=0;if(self.CompressionStream){u=await pipe(u,new CompressionStream('gzip'));z=1}const iv=crypto.getRandomValues(new Uint8Array(12)),e=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(),u));return z+'.'+b64(iv)+'.'+b64(e)};
+ const dec=async s=>{const [z,iv,e]=s.split('.');let u;try{u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(iv)},await key(),un(e)))}catch{throw 'bad'}if(z=='1'){if(!self.DecompressionStream)throw 'old';u=await pipe(u,new DecompressionStream('gzip'))}return JSON.parse(td.decode(u))};
+ const req=async(p,m='GET',body)=>{const a=new AbortController(),w=setTimeout(()=>a.abort(),20000);try{const r=await fetch(`${url}/s/${c.id}${p}.json${m=='PUT'?'?print=silent':''}`,{method:m,body,signal:a.signal,cache:'no-store',keepalive:!!body&&body.length<6e4});if(!r.ok)throw r.status==401||r.status==403?'deny':'net';return m=='GET'?await r.json():null}catch(e){throw typeof e=='string'?e:'net'}finally{clearTimeout(w)}};
+ // 途中の模擬試験も一緒に運ぶ
+ const mGet=()=>{let m=null,x=0;try{m=JSON.parse(localStorage.getItem(MKK));x=+localStorage.getItem(MKK+'-x')||0}catch{}return m&&(m.u||1)>x?{u:m.u||1,x:m}:{u:x,x:null}};
+ const mSafe=o=>{const N=n=>Number.isInteger(n)&&n>=0&&n<200,ob=v=>v&&typeof v=='object'&&!Array.isArray(v),mp=v=>Object.fromEntries(Object.entries(ob(v)?v:{}).filter(([k,n])=>/^\d{1,3}$/.test(k)&&N(n))),m=o?.x,u=Number.isFinite(o?.u)?o.u:0;
+  if(!ob(m)||!Object.hasOwn(MK,m.k)||!Array.isArray(m.q)||!m.q.length||!m.q.every(i=>typeof i=='string'&&/^[\w:.-]{1,60}$/.test(i))||!Array.isArray(m.o)||m.o.length!=m.q.length||!m.o.every(a=>Array.isArray(a)&&a.length<9&&a.every(N))||!N(m.i)||m.i>=m.q.length||!(m.left>0&&m.left<=MK[m.k].m*60))return{u,x:null};
+  return{u,x:{k:m.k,q:m.q,o:m.o,a:mp(m.a),f:mp(m.f),i:m.i,left:m.left,u}}};
+ const mTake=o=>{const l=mGet();if(!(o.u>l.u))return false;try{if(o.x){localStorage.setItem(MKK,JSON.stringify(o.x))}else{localStorage.removeItem(MKK);localStorage.setItem(MKK+'-x',o.u)}}catch{return false}
+  if(ses?.mode=='mock'){if(o.x){ses.m=o.x;ses.t=Date.now()}else ses=null;draw(1);return false}return true};
+ const body=()=>cs({s:safe(JSON.parse(JSON.stringify(S))),m:mSafe(mGet())});
+ const ERR={net:'つながりませんでした。電波のある所で、自動でもう一度試します。',deny:'同期の置き場所に断られました。置き場所の設定（ルール）を確かめてください。',none:'このコードの記録が見つかりません。文字の打ち間違いがないか、確かめてください。',bad:'同期した記録を読めませんでした。',old:'この端末のOSが古く、同期した記録を読めません。OSを新しくしてください。',gone:'ほかの端末で、同期した記録が消されました。この端末の同期を止めました。学習記録は、この端末に残っています。'};
+ async function go(mode){ // mode：link＝あるはずのコード、new＝新しく置いてよい
+  if(ld(CK)?.id==c.id)c={...c,...ld(CK)};
+  const v=await req('/v');let rh='',ch=false;
+  if(v==null){if(mode=='link')throw 'none';if(c.v&&mode!='new'){c=null;st(null);throw 'gone'}}
+  else if(v!==c.v){const d=await req('/d');if(typeof d!='string')throw 'net';const o=await dec(d),rs=safe(o.s),rm=mSafe(o.m),b0=cs(safe(S));rh=cs({s:rs,m:rm});S=merge(S,rs);fixS();base=snap();ch=mTake(rm);ch=cs(safe(S))!=b0||ch;keep()}
+  const now=body();if(v==null||now!==(rh||null)&&(rh||hid(now)+now.length!==c.h)){const nv=Date.now()*1000+(Math.random()*1000|0);await req('','PUT',JSON.stringify({v:nv,d:await enc(now)}));if(!c)return ch;c.v=nv}else c.v=v;
+  c.h=hid(now)+now.length;c.at=Date.now();st(c);return ch}
+ function sync(mode){clearTimeout(tm);tm=0;if(!c||!url)return Promise.resolve(false);if(run){more=true;return run}
+  msg=mode?'つないでいます…':msg;return run=go(mode).then(ch=>{msg='';bad=false;run=null;if(ch&&!mode&&!ses&&!ov&&!form&&!plE&&!typing()&&!(tab=='book'&&bk.s)&&!$('#bk')?.value)kd();show();if(more){more=false;soon(500)}return true},e=>{run=null;more=false;bad=true;msg=ERR[e]||ERR.net;show();if(mode)throw e;return false})}
+ const soon=(ms=6000)=>{if(!c||!url)return;if(!tm)tm=setTimeout(()=>sync(),ms)};
+ const conf=async()=>{if(url||cfg>4)return;cfg++;try{const r=await fetch('sync.json',{cache:'no-cache'});if(!r.ok)return;const u=String((await r.json()).url||'').trim().replace(/\/+$/,'');if(/^https:\/\/[\w.-]+\.(firebasedatabase\.app|firebaseio\.com)$/.test(u)){url=u;show();const q=$('#jn');if(q)q.hidden=false;sync()}}catch{}};
+ const hm=t=>{const d=new Date(t);return (d.toDateString()==new Date().toDateString()?'今日 ':`${d.getMonth()+1}月${d.getDate()}日 `)+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+ const line=()=>!c?'':bad?'同期できていません':c.at?'同期済み　'+hm(c.at):'同期しています…';
+ const box=()=>{const m=msg?`<p class="${bad?'warn':'msg'}" role="status">${esc(msg)}</p>`:'',o=!c&&ld(OT);
+  if(!url)return m+`<p class="sub">${navigator.onLine===false?'電波のある所で開くと、同期できます。':'自動の同期は、まだ準備ができていません。それまでは、下の「記録をファイルで移す」が使えます。'}</p>`;
+  if(c)return m+`<p class="syn"><b>${line()}</b></p><p class="sub">学習を進めると、自動で保存します。もう1台の同じアプリでは、設定の「同期コードを入れてつなぐ」に、次のコードを入れてください。</p>
+   <div class="syc">${shown?fmt(c.code):'••••-••••-••••-••••'}</div><div class="two"><button class="alt" data-a="syshow">${shown?'コードを隠す':'コードを見る'}</button><button class="alt" data-a="sycopy">コードをコピー</button></div><button class="alt" data-a="synow">今すぐ同期する</button>
+   <p class="sub">コードを知っている人は、この記録を見られます。人に見せないでください。全部の端末でコードをなくすと、作り直しになります。</p>
+   <details><summary><span>同期をやめる</span></summary><div class="body"><p class="sub">どちらを選んでも、この端末の学習記録は残ります。</p><button class="alt" data-a="syoff">この端末だけ、同期をやめる</button><button class="alt" data-a="sydel">同期した記録を消して、全部の端末でやめる</button></div></details>`;
+  return m+`<p>スマホとパソコンで、同じ記録の続きから学べます。名前、メールアドレス、パスワードは使いません。</p>
+   ${o?`<button class="go" data-a="sysame">「${ON}」と同じコードで始める</button>`:''}<div class="syg"><div><h3>1台目の端末</h3><button class="${o?'alt':'go'}" data-a="synew">同期コードを作る</button></div>
+   <form id="syf"><h3>2台目からの端末</h3><label>1台目に出ている同期コード<input id="syi" value="${esc(inp)}" placeholder="例：AB12-CD34-EF56-GH78" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"></label><button class="alt">同期コードを入れてつなぐ</button></form></div>
+   <p class="sub">送る前に、記録をこの端末で暗号化します。鍵はコードから作るので、置き場所（GoogleのFirebase）に中身は読めません。両方の端末に記録があるときは、消さずに1つに合わせます。</p>`};
+ const show=()=>{const e=$('#syb');if(e&&!e.contains(document.activeElement?.closest?.('#syi')))e.innerHTML=box();const n=$('#nsy');if(n)n.textContent=line()};
+ const start=async(code,mode)=>{if(run||!url)return;if(!crypto?.subtle){msg='このブラウザでは同期を使えません。';bad=true;show();return}document.activeElement?.blur?.();msg='つないでいます…';bad=false;show();try{c=await derive(code);await sync(mode);inp='';shown=mode=='new';st(c);show()}catch(e){if(e!='gone')c=null;st(null);show()}};
+ addEventListener('storage',e=>{if(e.key==CK){c=ld(CK);show()}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(tm)sync()}else url?sync():conf()});addEventListener('online',()=>url?sync():conf());
+ setInterval(()=>{if(!document.hidden&&url&&c)sync()},60000);setTimeout(conf,300);
+ return{soon,box,line,ready:()=>!!url&&!c,on:()=>!!c,now:()=>sync(),
+  A:{syshow(){shown=!shown;show()},sycopy(v,b){navigator.clipboard?.writeText(fmt(c.code)).then(()=>{b.textContent='コピーしました'},()=>{shown=true;show()})},synow(){msg='';sync()},synew(){start(mkCode(),'new')},sysame(){start(ld(OT).code,'new')},
+   syoff(){c=null;msg='この端末の同期をやめました。';bad=false;st(null);show()},
+   async sydel(v,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='本当に消してやめる';return}try{await req('','DELETE');c=null;st(null);msg='同期した記録を消しました。';bad=false}catch(e){msg=ERR[e]||ERR.net;bad=true}show()}},
+  join(s){inp=s;const n=norm(s);if(n.length!=16){msg='同期コードは16文字です。もう一度確かめてください。';bad=true;document.activeElement?.blur?.();show();return}start(n,'link')}}})();
+Object.assign(A,SY.A,{
+ // 記録をファイルで移す
+ async fsv(){const f=new File([JSON.stringify(S)],KEY.replace('-v1','')+'-'+day()+'.json',{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e?.name=='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
+ find(){setTab('list');$('#q')?.focus()}});
+document.addEventListener('change',async e=>{if(e.target.id!='ffl'||!e.target.files[0])return;const t=await e.target.files[0].text();$('#bk').value=t;A.imp()});
+document.addEventListener('submit',e=>{if(e.target.id=='syf')SY.join($('#syi').value)});
+// ---- パソコンの画面 ----
+const WD=matchMedia('(min-width:960px)');
+const SUB=[['road','合格コース','book'],['mock','模擬試験','play'],['log','学習の記録','cal'],['conf','設定と同期','tune']];
+function pc(){ // 描いた後に、広い画面用の部品を足す
+ $('#nav div').insertAdjacentHTML('beforeend',SUB.map(([k,n,i],j)=>`<button class="x${j?'':' x0'}" data-a="tab" data-v="${k}" ${tab==k?'aria-current="page"':''}>${ic(i)}${n}</button>`).join('')+`<p class="x" id="nsy">${SY.line()}</p>`);
+ const sec=!ses&&tab=='book'&&bk.s,f=app.querySelector(':scope>.focus');document.body.classList.toggle('bk',!!sec);
+ if(sec){const b=secN[bk.s],l=BOOK.filter(x=>x.g==b.g);app.insertAdjacentHTML('afterbegin',`<aside class="sd" aria-label="${esc(gn(b.g))}の節"><button class="link" data-a="bback">← 教科書の目次</button><h2>${esc(gn(b.g))}</h2>${l.map((x,i)=>`<button data-a="bopen" data-v="${x.k}" ${x==b?'aria-current="page"':''}><b>${i+1}</b><span>${esc(x.n)}</span>${dotsB(x)}</button>`).join('')}</aside>`)}
+ if(!f||!ses)return;const op=/^(prac|quiz|rev|mock)$/.test(ses.mode)&&f.querySelector(':scope>.op'),kh=t=>`<p class="kh">${t}</p>`;
+ if(op){f.classList.add('qs');const bar=f.querySelector(':scope>.bar'),L=document.createElement('div'),R=document.createElement('div');L.className='qa';R.className='qb';let q=L,n=bar.nextSibling;while(n){const x=n.nextSibling;if(n==op)q=R;q.append(n);n=x}f.append(L,R);
+  R.insertAdjacentHTML('beforeend',kh(ses.mode=='mock'?'キー：1〜4 で選ぶ　← → で前後の問題へ':'キー：1〜4 で答える　Enter で次へ'))}
+ else if(ses.mode=='card'&&f.querySelector(':scope>.card'))f.insertAdjacentHTML('beforeend',kh('キー：スペースで意味を見る　1 わからない　2 あいまい　3 覚えた'));
+ else if(ses.mode=='les')f.insertAdjacentHTML('beforeend',kh('キー：← → で前後のページへ　1〜3 で答える'))}
+document.addEventListener('keydown',e=>{if(e.key=='/'&&!ses&&!ov&&!typing()&&!e.metaKey&&!e.ctrlKey){e.preventDefault();A.find()}});
+// 広い画面では、用語の説明が右に開く。外側を押すと閉じる
+document.addEventListener('click',e=>{if(ov?.l&&WD.matches&&!e.target.closest('#ov,[data-a]'))ovClose()});
+WD.addEventListener('change',()=>{if(ov)ovClose(0)});
 draw();OFF.back();
 }
 </script>
