@@ -1,4 +1,4 @@
-// 基本情報ノート：保存した本体をすぐ開き、裏で新しい版を確かめる（アイコン3）
+// 基本情報ノート：保存した本体をすぐ開き、裏で新しい版を確かめる（アイコン3・識別名2）
 // アイコンを替えるときは、?v= の数字を index.html・manifest.webmanifest・この下の F でそろえる
 const C='fe-note-shell',MARK='fe-note-v1',F=['./','manifest.webmanifest','icon.png?v=3','icon-192.png?v=3','icon-maskable.png?v=3'];
 const url=x=>new URL(x,self.registration.scope).href;
